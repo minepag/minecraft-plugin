@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://minepag.com.br/api/minecraft/v1",
+      "url": "https://api.minepag.com.br/api/minecraft/v1",
       "description": "Produção"
     }
   ],
@@ -1166,6 +1166,7 @@
                   "payment_method_unavailable",
                   "payment_declined",
                   "payment_provider_unavailable",
+                  "payment_in_progress",
                   "refund_not_allowed",
                   "refund_amount_exceeded",
                   "cart_not_found",
@@ -1213,7 +1214,7 @@
                 }
               },
               "details": {
-                "description": "Dados para seguir o fluxo. Em `payment_declined`, o mesmo objeto da resposta de sucesso do checkout: pedido, pagamento recusado, `accessToken` e `orderUrl`. Em `payment_provider_unavailable` no checkout e na nova tentativa de pagamento, o pedido já criado, o pagamento pendente (sem cobrança), o `accessToken` e o `orderUrl`.",
+                "description": "Dados para seguir o fluxo. Em `payment_declined`, o mesmo objeto da resposta de sucesso do checkout: pedido, pagamento recusado, `accessToken` e `orderUrl`. Em `payment_provider_unavailable` e `payment_in_progress` (a cobrança está sendo criada por outra requisição) no checkout e na nova tentativa de pagamento, o pedido já criado, o pagamento pendente (sem cobrança), o `accessToken` e o `orderUrl`.",
                 "type": "object",
                 "propertyNames": {
                   "type": "string"
